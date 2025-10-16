@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingdom of Wonder: The History of Cambodia</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Define CSS Variables for Light/Dark Theme */
+        :root {
+            /* Light Mode Defaults */
+            --bg-body: #f7f7f7;      /* Light mode body background (gray-50) */
+            --bg-card: #ffffff;      /* Light mode card background (white) */
+            --text-color: #1a202c;   /* Dark text (gray-900) */
+            --header-bg: #1f2937;    /* Header background (gray-800) */
+            --border-color: #e5e7eb; /* Light border (gray-200) */
+        }
+        body[data-theme="dark"] {
+            /* Dark Mode */
+            --bg-body: #111827;      /* Tailwind gray-900 */
+            --bg-card: #1f2937;      /* Tailwind gray-800 */
+            --text-color: #e5e7eb;   /* Tailwind gray-200 */
+            --header-bg: #1f2937;    /* Header background (gray-800) */
+            --border-color: #4b5563; /* Dark border (gray-600) */
+        }
+
+        /* 2. Apply Custom Variables and Transitions */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-color);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Helper classes to use the variables with Tailwind structure */
+        .theme-header {
+            background-color: var(--header-bg);
+        }
+        .theme-card {
+            background-color: var(--bg-card);
+            color: var(--text-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Default shadow */
+            transition: background-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        body[data-theme="dark"] .theme-card {
+             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2); /* Darker shadow in dark mode */
+        }
+
+        /* 3. Custom styles for language toggle */
+        body[data-lang="en"] .lang-km { display: none; }
+        body[data-lang="km"] .lang-en { display: none; }
+        
+        /* Custom scrollbar styling */
+        .content-section::-webkit-scrollbar { width: 8px; }
+        .content-section::-webkit-scrollbar-track { background: var(--bg-body); }
+        .content-section::-webkit-scrollbar-thumb { background: #a0aec0; border-radius: 4px; }
+        .content-section::-webkit-scrollbar-thumb:hover { background: #718096; }
+        
+        /* Utility class for wrapping images */
+        .img-wrap {
+            width: 100%; /* Default mobile size */
+            height: auto;
+            object-fit: cover;
+        }
+        @media (min-width: 768px) {
+            .img-wrap-md {
+                width: 300px;
+                min-width: 300px; /* fixed width on desktop */
+            }
+        }
+    </style>
+</head>
+<body class="antialiased" data-lang="en" data-theme="light">
+
+    <!-- Header & Navigation Bar -->
+    <header class="theme-header shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Title & Logo -->
+            <h1 class="text-2xl font-extrabold text-yellow-300 tracking-wider">
+                <a href="#hero">
+                    <span class="lang-en">CAMBODIA: Land of the Khmer</span>
+                    <span class="lang-km">កម្ពុជា: ដីគោកខ្មែរ</span>
+                </a>
+            </h1>
+            <!-- Navigation Links and Toggles -->
+            <nav class="flex items-center space-x-4">
+                
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle-btn" class="text-yellow-400 p-2 rounded-full hover:bg-gray-700 transition duration-150 shadow-md focus:outline-none">
+                    <!-- Sun/Moon SVG Icon will be set by JS -->
+                </button>
+
+                <!-- Language Toggle Button -->
+                <button id="lang-toggle-btn" class="text-sm font-semibold text-gray-900 bg-yellow-500 hover:bg-yellow-600 py-1 px-3 rounded-full transition duration-150 shadow-md">
+                    <!-- Initial text set by JS -->
+                </button>
+                
+                <div class="hidden md:flex space-x-6">
+                    <a href="#angkor" class="text-gray-300 hover:text-yellow-400 transition duration-150">
+                        <span class="lang-en">Angkor Empire</span>
+                        <span class="lang-km">ចក្រភពអង្គរ</span>
+                    </a>
+                    <a href="#dark-ages" class="text-gray-300 hover:text-yellow-400 transition duration-150">
+                        <span class="lang-en">Dark Ages</span>
+                        <span class="lang-km">យុគងងឹត</span>
+                    </a>
+                    <a href="#khmer-rouge" class="text-gray-300 hover:text-yellow-400 transition duration-150">
+                        <span class="lang-en">Khmer Rouge</span>
+                        <span class="lang-km">ខ្មែរក្រហម</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Hero Section: Introduction -->
+        <section id="hero" class="theme-card rounded-xl shadow-2xl p-6 lg:p-12 mb-12 flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-10">
+            <div class="md:w-2/3">
+                <h2 class="text-4xl lg:text-5xl font-extrabold mb-4 leading-tight text-yellow-500">
+                    <span class="lang-en">The Kingdom of Wonder: A Journey Through Time</span>
+                    <span class="lang-km">នគរអច្ឆរិយៈ: ដំណើរឆ្លងកាត់ពេលវេលា</span>
+                </h2>
+                <p class="text-lg opacity-90 mb-6">
+                    <span class="lang-en">Cambodia, or the Kingdom of Cambodia, is a nation steeped in the magnificent legacy of the Khmer Empire. Its history is a powerful narrative of unparalleled glory, marked by the vast architectural genius of Angkor, followed by periods of struggle, colonization, and tragedy, ultimately leading to resilience and a hopeful future.</span>
+                    <span class="lang-km">ប្រទេសកម្ពុជា ឬ ព្រះរាជាណាចក្រកម្ពុជា គឺជាប្រទេសមួយដែលមានកេរ្តិ៍ដំណែលដ៏អស្ចារ្យនៃចក្រភពខ្មែរ។ ប្រវត្តិសាស្ត្ររបស់ប្រទេសនេះ គឺជាដំណើររឿងដ៏ខ្លាំងក្លានៃសិរីរុងរឿងដែលមិនអាចប្រៀបផ្ទឹមបាន ដោយសម្គាល់ដោយស្ថាបត្យកម្មដ៏ធំធេងនៃអង្គរ បន្ទាប់មកដោយរយៈពេលនៃការតស៊ូ អាណានិគម និងសោកនាដកម្ម ដែលនាំទៅដល់ការតស៊ូ និងអនាគតដ៏ភ្លឺស្វាង។</span>
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#angkor" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg">
+                        <span class="lang-en">Start the Journey</span>
+                        <span class="lang-km">ចាប់ផ្តើមដំណើរ</span>
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/3">
+                <!-- Hero Image -->
+                <img src="https://placehold.co/400x250/FACC15/1F2937?text=Angkor+Wat+Temple"
+                     alt="Iconic view of Angkor Wat"
+                     class="rounded-xl shadow-xl transform hover:scale-[1.02] transition duration-500 w-full h-auto object-cover">
+            </div>
+        </section>
+
+        <!-- Sidebar (Table of Contents / Quick Jump) - Hidden on Mobile -->
+        <div class="flex flex-col lg:flex-row lg:space-x-8">
+
+            <aside class="lg:w-1/4 mb-8 lg:mb-0 hidden lg:block">
+                <div class="sticky top-24 p-6 theme-card rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 border-b-2 border-yellow-500 pb-2">
+                        <span class="lang-en">Quick Navigation</span>
+                        <span class="lang-km">ការរុករករហ័ស</span>
+                    </h3>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="#pre-angkor" class="hover:text-yellow-500 transition duration-150">
+                            <span class="lang-en">Pre-Angkorian Kingdoms</span>
+                            <span class="lang-km">នគរមុនសម័យអង្គរ</span>
+                        </a></li>
+                        <li><a href="#angkor" class="hover:text-yellow-500 transition duration-150">
+                            <span class="lang-en">The Angkor Empire</span>
+                            <span class="lang-km">ចក្រភពអង្គរ</span>
+                        </a></li>
+                        <li><a href="#dark-ages" class="hover:text-yellow-500 transition duration-150">
+                            <span class="lang-en">Post-Angkorian Decline</span>
+                            <span class="lang-km">ការសាបសូន្យក្រោយអង្គរ</span>
+                        </a></li>
+                        <li><a href="#french-era" class="hover:text-yellow-500 transition duration-150">
+                            <span class="lang-en">French Protectorate</span>
+                            <span class="lang-km">អាណាព្យាបាលបារាំង</span>
+                        </a></li>
+                        <li><a href="#modern-era" class="hover:text-yellow-500 transition duration-150">
+                            <span class="lang-en">Independence & War</span>
+                            <span class="lang-km">ឯករាជ្យភាព និង ជម្លោះ</span>
+                        </a></li>
+                        <li><a href="#khmer-rouge" class="hover:text-yellow-500 transition duration-150">
+                            <span class="lang-en">The Khmer Rouge Regime</span>
+                            <span class="lang-km">របបខ្មែរក្រហម</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Historical Content Sections -->
+            <div class="lg:w-3/4 space-y-12">
+
+                <!-- 1. Pre-Angkorian Kingdoms -->
+                <section id="pre-angkor" class="theme-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-3xl font-bold mb-4 border-b-2 border-yellow-500 pb-2">
+                        <span class="lang-en">1. The Ancient Roots: Funan and Chenla (1st to 9th Century CE)</span>
+                        <span class="lang-km">១. ឫសគល់បុរាណ: ហ្វូណន និង ចេនឡា (សតវត្សរ៍ទី១ ដល់ទី៩ នៃគ.ស.)</span>
+                    </h3>
+                    <div class="flex flex-col md:flex-row md:space-x-6 items-start">
+                        <!-- Image: Left on Desktop -->
+                        <img src="https://placehold.co/400x250/374151/FACC15?text=Early+Mekong+Civilization"
+                             alt="Placeholder image of early Khmer kingdom ruins."
+                             class="img-wrap-md rounded-xl shadow-md mb-4 md:mb-0 md:float-left transform hover:scale-[1.02] transition duration-500">
+                        <!-- Text: Right on Desktop -->
+                        <p class="opacity-90 leading-relaxed">
+                            <span class="lang-en">The earliest organized states in the region were the Indianized kingdoms of **Funan** (1st to 6th century CE) and **Chenla** (6th to 9th century CE). Funan controlled a large area around the Mekong Delta, thriving on maritime trade. Chenla eventually succeeded Funan, marking a shift from coastal power to inland, agrarian kingdoms. These early states established the cultural and political foundations—including the adoption of Hinduism and Buddhism—that would lead to the later Khmer golden age.</span>
+                            <span class="lang-km">រដ្ឋដែលបានរៀបចំដំបូងបំផុតនៅក្នុងតំបន់គឺជានគរឥណ្ឌូ-នីយកម្មរបស់នគរហ្វូណន (សតវត្សរ៍ទី១ ដល់ទី៦ នៃគ.ស.) និងនគរចេនឡា (សតវត្សរ៍ទី៦ ដល់ទី៩ នៃគ.ស.)។ នគរហ្វូណនបានគ្រប់គ្រងតំបន់ធំមួយនៅជុំវិញដីសណ្ដទន្លេមេគង្គ ដោយរីកចម្រើនលើពាណិជ្ជកម្មតាមសមុទ្រ។ នគរចេនឡាបានឡើងស្នងបន្តពីហ្វូណន ដែលបង្ហាញពីការផ្លាស់ប្តូរពីអំណាចឆ្នេរទៅជានគរអាក្រក់និយមនៅដីគោក។ រដ្ឋដំបូងទាំងនេះបានបង្កើតមូលដ្ឋានវប្បធម៌ និងនយោបាយ — រួមទាំងការទទួលយកសាសនាហិណ្ឌូ និងព្រះពុទ្ធសាសនា — ដែលនឹងនាំទៅដល់យុគសម័យមាសរបស់ខ្មែរនៅពេលក្រោយ។</span>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 2. The Angkor Empire -->
+                <section id="angkor" class="theme-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-3xl font-bold mb-4 border-b-2 border-yellow-500 pb-2">
+                        <span class="lang-en">2. The Golden Age: The Angkor Empire (802–1431)</span>
+                        <span class="lang-km">២. យុគមាស: ចក្រភពអង្គរ (៨០២–១៤៣១)</span>
+                    </h3>
+                    
+                    <!-- Sub-section A: Rise and Engineering -->
+                    <div class="flex flex-col md:flex-row md:space-x-6 items-start mb-6">
+                        <!-- Text: Left on Desktop -->
+                        <div class="md:order-1">
+                            <p class="opacity-90 leading-relaxed mb-4">
+                                <span class="lang-en">The Khmer Empire began its ascent in 802 CE when **Jayavarman II** proclaimed himself a *chakravartin* (universal ruler) on Phnom Kulen, marking the start of the Angkor period. Over the next five centuries, the empire constructed the sprawling city of Angkor, a metropolis based on sophisticated **hydraulic engineering**, including massive reservoirs (*barays*) essential for agriculture and sustaining a population of up to one million people.</span>
+                                <span class="lang-km">ចក្រភពខ្មែរបានចាប់ផ្តើមឡើងនៅឆ្នាំ ៨០២ នៃគ.ស. នៅពេលដែល **ព្រះបាទជ័យវរ្ម័នទី២** បានប្រកាសខ្លួនជា *ចក្រវរ្តីន* (អ្នកគ្រប់គ្រងសកល) នៅលើភ្នំគូលែន ដែលជាការចាប់ផ្តើមនៃសម័យអង្គរ។ ក្នុងរយៈពេលប្រាំសតវត្សរ៍បន្ទាប់ ចក្រភពនេះបានសាងសង់ទីក្រុងអង្គរដ៏ធំទូលាយ ដែលជាទីក្រុងមេគង្គដែលមានមូលដ្ឋានលើវិស្វកម្មធារាសាស្ត្រដ៏ទំនើប រួមទាំងអាងស្តុកទឹកធំៗ (*បារាយណ៍*) ដែលចាំបាច់សម្រាប់កសិកម្ម និងទ្រទ្រង់ប្រជាជនរហូតដល់មួយលាននាក់។</span>
+                            </p>
+                        </div>
+                        <!-- Image: Right on Desktop -->
+                        <img src="https://placehold.co/400x250/065F46/FACC15?text=Bayon+Stone+Faces"
+                             alt="Stone faces of Bayon Temple, a hallmark of Jayavarman VII's reign."
+                             class="img-wrap-md rounded-xl shadow-md mb-4 md:mb-0 md:order-2 transform hover:rotate-1 transition duration-500">
+                    </div>
+
+                    <!-- Sub-section B: Peak and Decline -->
+                    <div class="flex flex-col md:flex-row md:space-x-6 items-start">
+                        <!-- Image: Left on Desktop -->
+                        <img src="https://placehold.co/400x250/A3E635/1F2937?text=Angkor+Hydraulic+System"
+                             alt="Diagram illustrating the complex baray and water management system of Angkor."
+                             class="img-wrap-md rounded-xl shadow-md mb-4 md:mb-0 md:float-left transform hover:scale-[1.02] transition duration-500">
+                        <!-- Text: Right on Desktop -->
+                        <p class="opacity-90 leading-relaxed">
+                            <span class="lang-en">Under kings like **Suryavarman II** (builder of Angkor Wat) and **Jayavarman VII** (builder of the Buddhist Bayon temple), the empire extended its influence across much of mainland Southeast Asia. However, the golden age waned. Prolonged wars with neighboring states, environmental stress on the critical hydraulic systems, and internal strife contributed to the eventual abandonment of Angkor in 1431 CE after a Siamese invasion.</span>
+                            <span class="lang-km">ក្រោមរាជ្យរបស់ព្រះមហាក្សត្រដូចជា **ព្រះបាទសុរិយាវរ្ម័នទី២** (អ្នកសាងសង់អង្គរវត្ត) និង **ព្រះបាទជ័យវរ្ម័នទី៧** (អ្នកសាងសង់ប្រាសាទបាយ័ន) ចក្រភពបានពង្រីកឥទ្ធិពលរបស់ខ្លួននៅទូទាំងតំបន់អាស៊ីអាគ្នេយ៍ដីគោក។ ទោះជាយ៉ាងណាក៏ដោយ យុគមាសបានស្រុតចុះ។ សង្គ្រាមអូសបន្លាយជាមួយរដ្ឋជិតខាង ភាពតានតឹងផ្នែកបរិស្ថានលើប្រព័ន្ធធារាសាស្ត្រសំខាន់ និងជម្លោះផ្ទៃក្នុងបានរួមចំណែកដល់ការបោះបង់ចោលទីក្រុងអង្គរនៅឆ្នាំ ១៤៣១ នៃគ.ស. បន្ទាប់ពីការឈ្លានពានរបស់សៀម។</span>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 3. Post-Angkorian Decline (Dark Ages) -->
+                <section id="dark-ages" class="theme-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-3xl font-bold mb-4 border-b-2 border-yellow-500 pb-2">
+                        <span class="lang-en">3. The Post-Angkorian Period and Dark Ages (1431–1863)</span>
+                        <span class="lang-km">៣. សម័យក្រោយអង្គរ និង យុគងងឹត (១៤៣១–១៨៦៣)</span>
+                    </h3>
+                    <div class="flex flex-col md:flex-row-reverse md:space-x-reverse md:space-x-6 items-start">
+                        <!-- Image: Right on Desktop -->
+                        <img src="https://placehold.co/400x250/DC2626/FACC15?text=Map+Territorial+Loss"
+                             alt="Historical map showing Cambodia's reduced territory between Siam and Vietnam."
+                             class="img-wrap-md rounded-xl shadow-md mb-4 md:mb-0 transform hover:scale-[1.02] transition duration-500">
+                        <!-- Text: Left on Desktop -->
+                        <p class="opacity-90 leading-relaxed">
+                            <span class="lang-en">Following the fall of Angkor, the capital shifted several times, eventually settling near Phnom Penh. This period is often referred to as Cambodia's **'Dark Ages,'** characterized by political fragmentation, economic downturn, and near-constant warfare. The country was continually squeezed and sometimes dominated by its more powerful neighbors, Siam (Thailand) and Đại Việt (Vietnam), losing territory and autonomy until it was nearly absorbed by both powers in the early 19th century.</span>
+                            <span class="lang-km">បន្ទាប់ពីការដួលរលំនៃអង្គរ រាជធានីបានផ្លាស់ប្តូរច្រើនដង ដោយទីបំផុតបានតាំងទីលំនៅក្បែរទីក្រុងភ្នំពេញ។ សម័យកាលនេះត្រូវបានគេសំដៅជាញឹកញាប់ថាជា **'យុគងងឹត'** របស់កម្ពុជា ដែលសម្គាល់ដោយការបែងចែកនយោបាយ ការធ្លាក់ចុះសេដ្ឋកិច្ច និងសង្រ្គាមជិតជាប់។ ប្រទេសនេះត្រូវបានគាបសង្កត់ជាបន្តបន្ទាប់ និងជួនកាលត្រូវបានត្រួតត្រាដោយប្រទេសជិតខាងដែលមានឥទ្ធិពលខ្លាំងជាង គឺសៀម (ថៃ) និង Đại Việt (វៀតណាម) ដោយបាត់បង់ទឹកដី និងស្វ័យភាពរហូតដល់វាជិតត្រូវបានស្រូបយកដោយមហាអំណាចទាំងពីរនៅដើមសតវត្សរ៍ទី ១៩។</span>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 4. French Protectorate -->
+                <section id="french-era" class="theme-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-3xl font-bold mb-4 border-b-2 border-yellow-500 pb-2">
+                        <span class="lang-en">4. The French Protectorate (1863–1953)</span>
+                        <span class="lang-km">៤. អាណាព្យាបាលបារាំង (១៨៦៣–១៩៥៣)</span>
+                    </h3>
+                    <div class="flex flex-col md:flex-row md:space-x-6 items-start">
+                         <!-- Image: Left on Desktop -->
+                        <img src="https://placehold.co/400x250/2563EB/FACC15?text=Colonial+Architecture"
+                             alt="Placeholder image of French colonial buildings in Phnom Penh."
+                             class="img-wrap-md rounded-xl shadow-md mb-4 md:mb-0 md:float-left transform hover:scale-[1.02] transition duration-500">
+                        <!-- Text: Right on Desktop -->
+                        <p class="opacity-90 leading-relaxed">
+                            <span class="lang-en">King Norodom requested French protection in 1863 to prevent the country's complete annexation by Siam and Vietnam. Cambodia became part of French Indochina. While the French established some infrastructure (roads, railways) and suppressed the encroachment of neighboring powers, they largely ignored education and development, treating Cambodia primarily as a strategic buffer. Nationalism began to grow in the 1940s, led by figures like Prince **Norodom Sihanouk**.</span>
+                            <span class="lang-km">ព្រះបាទនរោត្តមបានស្នើសុំការការពារពីបារាំងនៅឆ្នាំ ១៨៦៣ ដើម្បីទប់ស្កាត់ការបញ្ចូលប្រទេសទាំងមូលដោយសៀម និងវៀតណាម។ កម្ពុជាបានក្លាយជាផ្នែកមួយនៃឥណ្ឌូចិនរបស់បារាំង។ ខណៈពេលដែលបារាំងបានបង្កើតហេដ្ឋារចនាសម្ព័ន្ធមួយចំនួន (ផ្លូវ ផ្លូវដែក) និងបង្ក្រាបការរំលោភបំពានពីប្រទេសជិតខាង ពួកគេភាគច្រើនបានធ្វេសប្រហែសការអប់រំ និងការអភិវឌ្ឍន៍ ដោយចាត់ទុកកម្ពុជាជាមូលដ្ឋានយុទ្ធសាស្ត្រ។ លទ្ធិជាតិនិយមបានចាប់ផ្តើមកើនឡើងនៅទសវត្សរ៍ឆ្នាំ ១៩៤០ ដោយដឹកនាំដោយឥស្សរជនដូចជា សម្តេចព្រះនរោត្តម សីហនុ។</span>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 5. Independence and War -->
+                <section id="modern-era" class="theme-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-3xl font-bold mb-4 border-b-2 border-yellow-500 pb-2">
+                        <span class="lang-en">5. Independence, Neutrality, and Conflict (1953–1975)</span>
+                        <span class="lang-km">៥. ឯករាជ្យភាព ភាពអព្យាក្រឹត និង ជម្លោះ (១៩៥៣–១៩៧៥)</span>
+                    </h3>
+                    <div class="flex flex-col md:flex-row-reverse md:space-x-reverse md:space-x-6 items-start">
+                        <!-- Image: Right on Desktop -->
+                        <img src="https://placehold.co/400x250/059669/FACC15?text=Sihanouk+Era+Photo"
+                             alt="Historic photo of Prince Sihanouk or the independence era."
+                             class="img-wrap-md rounded-xl shadow-md mb-4 md:mb-0 transform hover:scale-[1.02] transition duration-500">
+                        <!-- Text: Left on Desktop -->
+                        <p class="opacity-90 leading-relaxed">
+                            <span class="lang-en">Cambodia gained full independence from France in 1953 under the leadership of Prince **Norodom Sihanouk**, who became a popular figure. Sihanouk maintained a precarious neutrality during the escalating Vietnam War, but the conflict inevitably spilled over. In 1970, Sihanouk was overthrown in a coup led by General Lon Nol, establishing the Khmer Republic and plunging the country into a full-scale civil war. This instability provided the backdrop for the rise of a radical communist movement known as the **Khmer Rouge**.</span>
+                            <span class="lang-km">កម្ពុជាទទួលបានឯករាជ្យពេញលេញពីបារាំងនៅឆ្នាំ ១៩៥៣ ក្រោមការដឹកនាំរបស់សម្ដេចព្រះនរោត្តម សីហនុ ដែលបានក្លាយជាឥស្សរជនដ៏មានប្រជាប្រិយភាព។ សីហនុបានរក្សាភាពអព្យាក្រឹតដ៏ផុយស្រួយក្នុងអំឡុងសង្រ្គាមវៀតណាមដែលកំពុងកើនឡើង ប៉ុន្តែជម្លោះនេះបានរីករាលដាលដោយជៀសមិនរួច។ នៅឆ្នាំ ១៩៧០ សីហនុត្រូវបានទម្លាក់ពីតំណែងដោយរដ្ឋប្រហារដឹកនាំដោយឧត្តមសេនីយ៍លន់ នល់ ដោយបង្កើតសាធារណរដ្ឋខ្មែរ និងបានទម្លាក់ប្រទេសទៅក្នុងសង្រ្គាមស៊ីវិលពេញលេញ។ អស្ថិរភាពនេះបានផ្តល់ជាផ្ទៃខាងក្រោយសម្រាប់ការកើនឡើងនៃចលនាកុម្មុយនិស្តរ៉ាឌីកាល់ដែលត្រូវបានគេស្គាល់ថាជា **ខ្មែរក្រហម**។</span>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 6. Khmer Rouge and Recovery -->
+                <section id="khmer-rouge" class="theme-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-3xl font-bold mb-4 border-b-2 border-yellow-500 pb-2">
+                        <span class="lang-en">6. The Khmer Rouge Regime and Modern Cambodia</span>
+                        <span class="lang-km">៦. របបខ្មែរក្រហម និង កម្ពុជាសម័យទំនើប</span>
+                    </h3>
+                    
+                    <!-- Sub-section A: Genocide -->
+                    <div class="flex flex-col md:flex-row md:space-x-6 items-start mb-6">
+                        <!-- Image: Left on Desktop -->
+                        <img src="https://placehold.co/400x250/F59E0B/1F2937?text=Khmer+Rouge+Symbol"
+                             alt="Placeholder related to the Khmer Rouge period, perhaps an emblem or memorial."
+                             class="img-wrap-md rounded-xl shadow-md mb-4 md:mb-0 md:float-left transform hover:scale-[1.02] transition duration-500">
+                        <!-- Text: Right on Desktop -->
+                        <p class="opacity-90 leading-relaxed">
+                            <span class="lang-en">On April 17, 1975, the Khmer Rouge, led by **Pol Pot**, captured Phnom Penh and immediately implemented a brutal agrarian-socialist revolution. They emptied the cities, abolished money, education, and private property, and orchestrated a genocide that killed an estimated 1.5 to 2 million people—nearly a quarter of the population—through execution, starvation, and overwork. The regime was overthrown in 1979 by a Vietnamese invasion.</span>
+                            <span class="lang-km">នៅថ្ងៃទី ១៧ ខែ មេសា ឆ្នាំ ១៩៧៥ ខ្មែរក្រហម ដែលដឹកនាំដោយ **ប៉ុល ពត** បានកាន់កាប់ទីក្រុងភ្នំពេញ ហើយបានអនុវត្តភ្លាមៗនូវបដិវត្តន៍កសិកម្ម-សង្គមនិយមដ៏ឃោរឃៅ។ ពួកគេបានជម្លៀសទីក្រុង  abolish លុយ ការអប់រំ និងកម្មសិទ្ធិឯកជន និងបានរៀបចំការប្រល័យពូជសាសន៍ដែលបានសម្លាប់មនុស្សពី ១.៥ ទៅ ២ លាននាក់ — ជិតមួយភាគបួននៃប្រជាជន — តាមរយៈការប្រហារជីវិត ការអត់ឃ្លាន និងការងារហួសកម្លាំង។ របបនេះត្រូវបានផ្តួលរំលំនៅឆ្នាំ ១៩៧៩ ដោយការឈ្លានពានរបស់វៀតណាម។</span>
+                        </p>
+                    </div>
+                    
+                    <!-- Sub-section B: Modern Recovery -->
+                    <div class="flex flex-col md:flex-row-reverse md:space-x-reverse md:space-x-6 items-start">
+                        <!-- Image: Right on Desktop -->
+                        <img src="https://placehold.co/400x250/10B981/1F2937?text=Modern+Phnom+Penh"
+                             alt="Image of modern Phnom Penh skyline symbolizing recovery."
+                             class="img-wrap-md rounded-xl shadow-md mb-4 md:mb-0 transform hover:scale-[1.02] transition duration-500">
+                        <!-- Text: Left on Desktop -->
+                        <p class="opacity-90 leading-relaxed">
+                            <span class="lang-en">Following the Vietnamese withdrawal, Cambodia endured a decade of civil conflict and international isolation. The 1991 Paris Peace Accords paved the way for UN-sponsored elections in 1993, leading to the restoration of the monarchy and the establishment of a multi-party system. Today, Cambodia is working towards economic development, facing the challenges of modernization while preserving the immense cultural heritage of the Khmer people.</span>
+                            <span class="lang-km">បន្ទាប់ពីការដកទ័ពរបស់វៀតណាម កម្ពុជាបានស៊ូទ្រាំនឹងជម្លោះស៊ីវិល និងភាពឯកោអន្តរជាតិអស់រយៈពេលមួយទសវត្សរ៍។ កិច្ចព្រមព្រៀងសន្តិភាពទីក្រុងប៉ារីសឆ្នាំ ១៩៩១ បានបើកផ្លូវសម្រាប់ការបោះឆ្នោតដែលឧបត្ថម្ភដោយអង្គការសហប្រជាជាតិនៅឆ្នាំ ១៩៩៣ ដែលនាំទៅដល់ការស្តាររបបរាជានិយម និងការបង្កើតប្រព័ន្ធពហុបក្ស។ បច្ចុប្បន្ននេះ កម្ពុជាកំពុងធ្វើការឆ្ពោះទៅរកការអភិវឌ្ឍន៍សេដ្ឋកិច្ច ប្រឈមមុខនឹងបញ្ហាប្រឈមនៃការធ្វើទំនើបកម្ម ខណៈពេលដែលរក្សាបាននូវបេតិកភណ្ឌវប្បធម៌ដ៏ធំធេងរបស់ប្រជាជនខ្មែរ។</span>
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="theme-header mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400 text-sm">
+                <span class="lang-en">&copy; 2025 History of Cambodia | A tribute to Khmer Resilience.</span>
+                <span class="lang-km">&copy; ២០២៥ ប្រវត្តិសាស្ត្រកម្ពុជា | ការតាំងចិត្តរបស់ខ្មែរ។</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Language and Theme Toggling -->
+    <script>
+        // --- Language Toggle Logic ---
+
+        function toggleLanguage() {
+            const body = document.body;
+            const currentLang = body.getAttribute('data-lang') || 'en';
+            const newLang = currentLang === 'en' ? 'km' : 'en';
+            
+            body.setAttribute('data-lang', newLang);
+
+            const langBtn = document.getElementById('lang-toggle-btn');
+            if (langBtn) {
+                langBtn.textContent = newLang === 'en' ? 'ភាសាខ្មែរ (KM)' : 'English (EN)';
+            }
+        }
+
+        // --- Theme Toggle Logic ---
+
+        // Function to set the icon based on the current theme
+        function setThemeIcon(theme) {
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            if (!themeBtn) return;
+            
+            // Moon icon for light mode (click to go dark)
+            // Sun icon for dark mode (click to go light)
+            const iconHtml = theme === 'light' ? 
+                // Moon icon (for dark mode)
+                `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>` :
+                // Sun icon (for light mode)
+                `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>`;
+            
+            themeBtn.innerHTML = iconHtml;
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            // 1. Update the DOM attribute
+            body.setAttribute('data-theme', newTheme);
+            
+            // 2. Persist the theme choice (using localStorage as an example pattern)
+            localStorage.setItem('theme', newTheme);
+
+            // 3. Update the button icon
+            setThemeIcon(newTheme);
+        }
+
+        // --- Initialization ---
+        window.onload = function() {
+            const body = document.body;
+
+            // 1. Initialize Language
+            if (!body.getAttribute('data-lang')) {
+                body.setAttribute('data-lang', 'en');
+            }
+            const langBtn = document.getElementById('lang-toggle-btn');
+            if(langBtn) {
+                const initialLang = body.getAttribute('data-lang');
+                langBtn.textContent = initialLang === 'en' ? 'ភាសាខ្មែរ (KM)' : 'English (EN)';
+                langBtn.onclick = toggleLanguage;
+            }
+
+            // 2. Initialize Theme
+            const storedTheme = localStorage.getItem('theme');
+            const initialTheme = storedTheme || 'light';
+            body.setAttribute('data-theme', initialTheme);
+            setThemeIcon(initialTheme);
+            
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            if (themeBtn) {
+                themeBtn.onclick = toggleTheme;
+            }
+        }
+    </script>
+
+</body>
+</html>
